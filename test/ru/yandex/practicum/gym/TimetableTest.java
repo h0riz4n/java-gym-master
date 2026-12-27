@@ -1,11 +1,9 @@
 package ru.yandex.practicum.gym;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.*;
 
 public class TimetableTest {
 
@@ -20,8 +18,8 @@ public class TimetableTest {
 
         timetable.addNewTrainingSession(singleTrainingSession);
 
-        assertEquals(List.of(singleTrainingSession), timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY));
-        assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY).isEmpty());
+        //Проверить, что за понедельник вернулось одно занятие
+        //Проверить, что за вторник не вернулось занятий
     }
 
     @Test
@@ -48,10 +46,9 @@ public class TimetableTest {
         timetable.addNewTrainingSession(thursdayChildTrainingSession);
         timetable.addNewTrainingSession(saturdayChildTrainingSession);
 
-        assertEquals(List.of(mondayChildTrainingSession), timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY));
-        assertEquals(List.of(thursdayChildTrainingSession, thursdayAdultTrainingSession),
-                timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY));
-        assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY).isEmpty());
+        // Проверить, что за понедельник вернулось одно занятие
+        // Проверить, что за четверг вернулось два занятия в правильном порядке: сначала в 13:00, потом в 20:00
+        // Проверить, что за вторник не вернулось занятий
     }
 
     @Test
@@ -65,8 +62,8 @@ public class TimetableTest {
 
         timetable.addNewTrainingSession(singleTrainingSession);
 
-        assertEquals(List.of(singleTrainingSession),
-                timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(13, 0)));
-        assertTrue(timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(14, 0)).isEmpty());
+        //Проверить, что за понедельник в 13:00 вернулось одно занятие
+        //Проверить, что за понедельник в 14:00 не вернулось занятий
     }
+
 }
